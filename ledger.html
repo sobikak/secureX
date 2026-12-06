@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Blockchain Ledger and Audit</title>
+<link rel="icon" href="logo.jpeg">
+<style>
+  body {
+  font-family: Calibri, Arial, sans-serif;
+  margin: 0; padding: 0;
+  background-image: url("logo.jpeg");
+  background-size: contain;
+  background-position: cover;
+  background-repeat: repeat-x;
+  background-attachment: fixed;
+  }
+  .container { max-width: 520px; margin: 24px auto ; box-sizing: border-box; background: #ffffff;border-radius: 8px; padding: 24px 6%; }
+
+    h1 { font-size: 22px; text-align: center; margin-top: 0; }
+  h2 { font-size: 16px; margin: 22px 0 6px; border-bottom: 1px solid #cfd8d4; padding-bottom: 4px; }
+  label { display: block; margin-top: 10px; font-weight: bold; font-size: 14px; }
+  input[type="text"], select { width: 100%;max-width:400px ;padding: 8px; margin-top: 4px; border: 1px solid #b5c2bc; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+  button { margin-top: 16px; padding: 10px 18px; border: none; border-radius: 4px; background: #0f6b4f; color: #fff; font-size: 14px; cursor: pointer; }
+  .tablebox { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #b5c2bc; padding: 6px; text-align: left; }
+  th { background: #eef2f0; }
+  .hash { font-family: Consolas, monospace; font-size: 12px; }
+  .note { font-size: 13px; color: #555; }
+  .menu { text-align: center; font-size: 14px; margin: 0 0 16px; }
+  .menu a { color: #0f6b4f; text-decoration: none; font-weight: bold; }
+  .menu a.current { text-decoration: underline; }
+  .next { display: inline-block; margin-top: 8px; padding: 8px 16px; background: #dfe6e2; color: #222; text-decoration: none; border-radius: 4px; font-size: 14px; }
+  .brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+  .brand img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
+  .brand span { font-size: 28px; font-weight: bold; color: #0f6b4f; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="brand">
+  <img src="logo.jpeg" alt="secureX logo">
+  <span>secureX</span>
+</div>
+
+  <p class="menu">
+    <a href="index.html">1. Identity</a> |
+    <a href="access.html">2. Access</a> |
+    <a href="assets.html">3. Assets</a> |
+    <a href="ledger.html" class="current">4. Ledger</a>
+  </p>
+
+  <h1>Blockchain Ledger and Audit</h1>
+
+  <form>
+    <label for="action">Action</label>
+    <select id="action">
+      <option>Record a new transaction</option>
+      <option>View history</option>
+      <option>Verify the ledger</option>
+    </select>
+    <label for="user">User</label>
+    <input type="text" id="user" placeholder="e.g. Sobika" required>
+    <label for="description">Description (for record only)</label>
+    <input type="text" id="description" placeholder="e.g. Access granted">
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Ledger (sample)</h2>
+  <div class="tablebox">
+    <table>
+      <tr><th>ID</th><th>User</th><th>Description</th><th>Previous hash</th><th>Hash</th></tr>
+      <tr><td>1</td><td>Sobika</td><td>Identity created</td><td class="hash">0</td><td class="hash">a41f09c2</td></tr>
+      <tr><td>2</td><td>Sobika</td><td>Access granted</td><td class="hash">a41f09c2</td><td class="hash">7be3d815</td></tr>
+      <tr><td>3</td><td>Sushmitha</td><td>Asset transferred</td><td class="hash">7be3d815</td><td class="hash">c902e46a</td></tr>
+    </table>
+  </div>
+  <p class="note">Each entry stores the previous entry's hash. The first entry uses 0. Messages used: Transaction recorded, No history found, Ledger is empty, Ledger is valid, Ledger has been tampered with.</p>
+
+  <a href="identity.html" class="next">Back to Start</a>
+</div>
+</body>
+</html>
