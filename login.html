@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title> secueX - Create Your Digital Identity</title>
+<style>
+  :root {--bg: #c8e6d4; --box: #eef8f2; --green: #0f6b4f; --line: #8fb8a3; }
+  body {
+  font-family: Calibri, Arial, sans-serif;
+  margin: 0; padding: 0;
+  background-image: url("C:\\Users\\sobik\\Downloads\\secueXlogo.jpeg");
+  background-size: contain;
+  background-position: cover;
+  background-repeat: repeat-x;
+  background-attachment: fixed;
+}
+  .container { max-width: 520px; margin: 24px auto ; box-sizing: border-box; background: #ffffff;border-radius: 8px; padding: 24px 6%; }
+  h1 { font-size: 22px; text-align: center; margin-top: 0; }
+  h2 { font-size: 16px; margin: 20px 0 6px; border-bottom: 1px solid #cfd8d4; padding-bottom: 4px; }
+  label { display: block; margin-top: 10px; font-weight: bold; font-size: 14px; }
+  .option { font-weight: normal; margin-top: 4px; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="file"], select, textarea {
+    width: 100%; max-width: 400px; padding: 8px; margin-top: 4px; border: 1px solid var(--line);
+    border-radius: 4px; box-sizing: border-box; font-size: 14px; background: var(--box);
+  }
+   
+  button { margin-top: 18px; margin-right: 8px; padding: 10px 18px; border: none; border-radius: 4px; font-size: 14px; cursor: pointer; }
+  .create { background: #0f6b4f; color: #fff; }
+  .clear { background: #dfe6e2; color: #222; }
+  .menu { text-align: center; font-size: 14px; margin: 0 0 16px; }
+  .menu a { color: #0f6b4f; text-decoration: none; font-weight: bold; }
+  .menu a.current { text-decoration: underline; }
+  #done { display: none; margin-top: 16px; padding: 10px; background: var(--box); border: 1px solid var(--green); border-radius: 4px; }
+  #done:target { display: block; }
+  .next { display: inline-block; padding: 8px 16px; background: #0f6b4f; color: #fff; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.brand img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
+.brand span { font-size: 28px; font-weight: bold; color: var(--green); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="brand">
+  <img src="C:\Users\sobik\Downloads\secueXlogo.jpeg" alt="secureX logo">
+  <span>secureX</span>
+</div>
+  <p class="menu">
+    <a href="identity.html" class="current">1. Identity</a> |
+    <a href="access.html">2. Access</a> |
+    <a href="assets.html">3. Assets</a> |
+    <a href="ledger.html">4. Ledger</a>
+  </p>
+
+  <h1>Create Your Digital Identity</h1>
+
+  <form action="#done">
+    <h2>Personal details</h2>
+    <label for="fullName">Full name</label>
+    <input type="text" id="fullName"placeholder="Enter your name" required>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Enter your email id" required>
+    <label for="phone">Phone number</label>
+    <input type="tel" id="phone" placeholder="Enter a valid 10 digit phone number" required>
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="">Select</option>
+      <option>Female</option>
+      <option>Male</option>
+      <option>Other</option>
+    </select>
+    <label for="address">Address</label>
+    <textarea id="address" rows="3"></textarea>
+
+    <h2>Blockchain identity details</h2>
+    <label for="wallet">Wallet address</label>
+    <input type="text" id="wallet" placeholder="0x..." required>
+    <label for="document">Identity document</label>
+    <input type="file" id="document">
+
+    <h2>Access control</h2>
+    <label class="option"><input type="radio" name="access" checked> Only me</label>
+    <label class="option"><input type="radio" name="access"> Approved parties</label>
+    <label class="option"><input type="radio" name="access"> Verifiers</label>
+
+    <h2>Assets to manage</h2>
+    <label class="option"><input type="checkbox"> Documents</label>
+    <label class="option"><input type="checkbox"> Credentials</label>
+    <label class="option"><input type="checkbox"> Digital tokens</label>
+
+    <label class="option"><input type="checkbox" required> I give my consent to create this identity</label>
+
+    <button type="submit" class="create">Create Identity</button>
+    <button type="reset" class="clear">Clear</button>
+  </form>
+
+  <div id="done">
+    Identity registration submitted. Your record will be secured on the blockchain.
+    <br><br>
+    <a href="access.html" class="next">Continue to Access Control</a>
+  </div>
+</div>
+</body>
+</html>
